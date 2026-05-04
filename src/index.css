@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+@import './styles/animations.css';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  
+  /* Primary & Accent stay identical in both modes to ensure brand consistency */
+  --color-primary: #3B82F6;
+  --color-accent: #14B8A6;
+
+  /* Dynamic Custom Colors */
+  --color-bg-dark: var(--bg-dark);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-text-main: var(--text-main);
+  --color-muted: var(--muted);
+  --color-border-subtle: var(--border-subtle);
+}
+
+@layer base {
+  :root {
+    --bg-dark: #F8FAFC;       /* Tailwind slate-50 */
+    --surface: #FFFFFF;       /* White */
+    --card: #F1F5F9;          /* Tailwind slate-100 */
+    --text-main: #0F172A;     /* Tailwind slate-900 */
+    --muted: #64748B;         /* Tailwind slate-500 */
+    --border-subtle: #E2E8F0; /* Tailwind slate-200 */
+  }
+
+  /* Default Dark Mode Scheme as preferred by user */
+  .dark {
+    --bg-dark: #0B1120;
+    --surface: #111827;
+    --card: #1F2937;
+    --text-main: #F9FAFB;
+    --muted: #94A3B8;
+    --border-subtle: #1E293B; /* Tailwind slate-800 */
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  @apply bg-bg-dark text-text-main font-sans antialiased selection:bg-primary/30 selection:text-white;
+}
+
+/* Premium Styling Utilities */
+.glass-effect {
+  @apply backdrop-blur-md bg-surface/50 border border-border-subtle/50;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400;
+}
+
+.bg-mesh {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(20, 184, 166, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(20, 184, 166, 0.15) 0px, transparent 50%);
+}
+
+/* Base custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1120;
+}
+::-webkit-scrollbar-thumb {
+  background: #1F2937;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
